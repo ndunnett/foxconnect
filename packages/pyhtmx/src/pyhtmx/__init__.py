@@ -4,7 +4,7 @@ import importlib.resources
 import json
 from collections.abc import Callable
 from enum import StrEnum
-from importlib.abc import Traversable
+from importlib.resources.abc import Traversable
 from typing import Any, Literal
 
 __all__ = ("HtmxRequestHelper", "HtmxResponseHelper", "HtmxSwapStyle", "htmx_node_modules")

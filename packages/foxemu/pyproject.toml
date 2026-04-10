@@ -9,6 +9,6 @@ requires-python = ">=3.12"
 dependencies = [
     "foxdata",
     "utils",
-    "numpy == 2.3.1",
+    "numpy == 2.4.4",
     "pydot == 4.0.1",
 ]

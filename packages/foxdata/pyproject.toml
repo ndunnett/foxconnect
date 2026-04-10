@@ -9,6 +9,6 @@ requires-python = ">=3.12"
 dependencies = [
     "pyfastmurmur3",
     "utils",
-    "billiard == 4.2.1",
-    "PyYAML == 6.0.2",
+    "billiard == 4.2.4",
+    "PyYAML == 6.0.3",
 ]

@@ -8,7 +8,7 @@ ARG USERNAME="foxconnect"
 # updates the base image, sets new non-root user,
 # cleans up files, and sets all common environment variables
 # ---------------------
-FROM ubuntu:24.10 AS base
+FROM ubuntu:26.04 AS base
 ARG USERNAME
 ENV FC_USERNAME="$USERNAME"
 ENV FC_HOME="/home/$USERNAME"
@@ -26,17 +26,6 @@ RUN <<EOT
     useradd --create-home --user-group --no-log-init "$FC_USERNAME"
     mkdir -p "$FC_HOME" "$FC_REPO_PATH"
     chown -R "$FC_USERNAME:$FC_USERNAME" "$FC_HOME"
-    # update base image
-    apt update
-    apt full-upgrade -y
-    # find and remove redundant files (reduces final image size)
-    apt install -y --no-install-recommends rdfind
-    rdfind -makehardlinks true -makeresultsfile false /etc /usr /var
-    apt remove -y rdfind
-    # clean up
-    apt autoremove -y
-    apt clean
-    rm -rf /root /var/cache/* /var/log/* /var/lib/apt/lists/* /var/lib/dpkg/status-old
 EOT
 
 # set locale for python
@@ -85,17 +74,17 @@ USER "$FC_USERNAME"
 RUN <<EOT
     set -eux
     rustup set profile minimal
-    rustup default 1.87
+    rustup default 1.94
     rustup component add rustfmt clippy
 EOT
 
 # install node and yarn
-COPY --from=node:24-bookworm-slim --chown="$FC_USERNAME:$FC_USERNAME" /opt/ /opt/
-COPY --from=node:24-bookworm-slim --chown="$FC_USERNAME:$FC_USERNAME" /usr/local/ /usr/local/
-RUN set -eux; corepack enable
+COPY --from=node:25-bookworm-slim --chown="$FC_USERNAME:$FC_USERNAME" /opt/ /opt/
+COPY --from=node:25-bookworm-slim --chown="$FC_USERNAME:$FC_USERNAME" /usr/local/ /usr/local/
+RUN set -eux; npm uninstall -g yarn pnpm && npm install -g --force corepack
 
 # install uv
-COPY --from=ghcr.io/astral-sh/uv:0.7 /uv /uvx /bin/
+COPY --from=ghcr.io/astral-sh/uv:0.11 /uv /uvx /bin/
 
 # replace entrypoint
 CMD sleep infinity

@@ -5,10 +5,10 @@ __metadata:
   version: 8
   cacheKey: 10c0
 
-"htmx.org@npm:2.0.4":
-  version: 2.0.4
-  resolution: "htmx.org@npm:2.0.4"
-  checksum: 10c0/15c5405f28d9768eb343569af940ec1bc6ff3181925c105611a053699ef53f05af3c4e0709790339139f0633f50b7c7a959f85b38366f6ec3149a62ead5dd2b1
+"htmx.org@npm:2.0.8":
+  version: 2.0.8
+  resolution: "htmx.org@npm:2.0.8"
+  checksum: 10c0/7f866a705d2f1d8bf8a1e0743cb2d6f2d8bb7635d6de85165ef6cc4d87d7210ee6cdf9b411497d1fc58aadae99a69f11266013f68092764cfffde23a44e9681f
   languageName: node
   linkType: hard
 
@@ -16,6 +16,6 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "root-workspace-0b6124@workspace:."
   dependencies:
-    htmx.org: "npm:2.0.4"
+    htmx.org: "npm:2.0.8"
   languageName: unknown
   linkType: soft

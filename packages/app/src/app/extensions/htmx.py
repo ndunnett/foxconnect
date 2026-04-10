@@ -1,7 +1,7 @@
-from typing import Any
+from typing import Any, cast
 
 from pyhtmx import HtmxRequestHelper, HtmxResponseHelper, htmx_node_modules
-from quart import Blueprint, Quart
+from quart import Blueprint, Quart, current_app
 from quart import make_response as base_make_response
 from quart import request as base_request
 from quart.wrappers import Request as BaseRequest
@@ -71,7 +71,6 @@ class Response(BaseResponse):
         return self._htmx
 
 
-# reannotations to add HTMX type hints
 async def make_response(*args: Any) -> Response:  # noqa: ANN401
     """
     Create a response, a simple wrapper function.
@@ -84,8 +83,7 @@ async def make_response(*args: Any) -> Response:  # noqa: ANN401
         response.headers["X-Header"] = "Something"
         response.hx_trigger("event")
     """
-    ...
+    return cast("Response", await base_make_response(*args))
 
 
-make_response.__code__ = base_make_response.__code__
-request: Request = base_request  # type: ignore[assignment]
+request = cast("Request", base_request)

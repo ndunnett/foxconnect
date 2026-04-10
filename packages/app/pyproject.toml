@@ -12,9 +12,9 @@ dependencies = [
     "pyd3graphviz",
     "pyhtmx",
     "utils",
-    "Hypercorn == 0.17.3",
-    "python-dotenv == 1.1.0",
+    "Hypercorn == 0.18.0",
+    "python-dotenv == 1.2.2",
     "Quart == 0.20.0",
-    "uvloop == 0.21.0",
-    "XlsxWriter == 3.2.5",
+    "uvloop == 0.22.1",
+    "XlsxWriter == 3.2.9",
 ]

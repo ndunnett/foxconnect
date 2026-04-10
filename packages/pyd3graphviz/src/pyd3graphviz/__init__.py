@@ -1,7 +1,7 @@
 """Contains the d3-graphviz distribution files."""
 
 import importlib.resources
-from importlib.abc import Traversable
+from importlib.resources.abc import Traversable
 
 __all__ = ("d3graphviz_node_modules",)
 
