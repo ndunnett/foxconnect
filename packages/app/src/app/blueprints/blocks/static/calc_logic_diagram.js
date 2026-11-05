@@ -3,14 +3,13 @@
 
     const compound = document.getElementById("compound").value;
     const block = document.getElementById("block").value;
-    const depth = document.getElementById("depth").value;
     const navbarHeight = document.getElementById("navbar").clientHeight;
     const container = d3.select("#diagram-container");
     const scale = 0.95;
     const px2pt = 3 / 4;
 
     document.addEventListener("DOMContentLoaded", async () => {
-        const endpoint = "/blocks/" + compound + "/" + block + "/dot?depth=" + depth;
+        const endpoint = "/blocks/" + compound + "/" + block + "/logic_diagram/dot";
         await fetch(endpoint).then(r => r.text()).then(dot => render(dot));
     }, false);
 

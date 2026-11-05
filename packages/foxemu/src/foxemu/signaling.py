@@ -4,7 +4,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any
 
-import numpy as np
 from utils import clamp
 
 if TYPE_CHECKING:
@@ -35,7 +34,7 @@ class BaseValue[T]:
 
 class RealValue(BaseValue[float]):
     def emulate_precision(self, value: float) -> float:
-        return clamp(float(np.float16(value)), -pow(10, 38), pow(10, 38))
+        return clamp(value, -pow(10, 38), pow(10, 38))
 
     def __abs__(self) -> RealValue:
         return RealValue(abs(self._value))

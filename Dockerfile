@@ -64,7 +64,7 @@ RUN <<EOT
     set -eux
     apt update
     apt install -y --no-install-recommends \
-    wget zsh git ca-certificates libc6-dev gcc rustup
+    wget zsh git ca-certificates libc6-dev gcc rustup build-essential
     apt clean
     rm -rf /var/lib/apt/lists/*
 EOT

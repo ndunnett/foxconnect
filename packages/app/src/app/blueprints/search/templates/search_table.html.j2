@@ -29,9 +29,10 @@
       <td>
         <div role="group" class="btn-group btn-group-sm float-end" aria-label="Links">
           {% if result["TYPE"] == "CALC" %}
-          {{ button_link("Logic", url_for("calc.view_diagram", compound=result["COMPOUND"], block=result["NAME"])) }}
+          {{ button_link("Logic", url_for("blocks.view_logic_diagram", compound=result["COMPOUND"], block=result["NAME"])) }}
           {% endif %}
-          {{ button_link("Diagram", url_for("blocks.view_diagram", compound=result["COMPOUND"], block=result["NAME"]))
+          {{ button_link("Diagram", url_for("blocks.view_connection_diagram", compound=result["COMPOUND"],
+          block=result["NAME"]))
           }}
           {{ button_link("Detail", url_for("blocks.view_detail", compound=result["COMPOUND"], block=result["NAME"])) }}
         </div>

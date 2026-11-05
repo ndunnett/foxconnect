@@ -1,6 +1,6 @@
+import asyncio
 from argparse import ArgumentParser
 
-import uvloop
 from hypercorn.asyncio import serve
 from hypercorn.config import Config
 from quart import Quart
@@ -26,7 +26,7 @@ def production_server(host: str, port: int) -> None:
     app = create_app()
     hypercorn_config = Config()
     hypercorn_config.bind = [f"{host}:{port}"]
-    uvloop.run(serve(app, hypercorn_config))
+    asyncio.run(serve(app, hypercorn_config))
 
 
 def cli() -> None:
