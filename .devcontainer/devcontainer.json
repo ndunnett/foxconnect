@@ -1,31 +1,31 @@
 {
-  "dockerComposeFile": "./docker-compose.dev.yaml",
-  "service": "app-dev",
-  "workspaceFolder": "/home/foxconnect/repo",
-  "remoteUser": "foxconnect",
+  "name": "foxconnect-devcontainer",
+  "build": {
+    "dockerfile": "../Dockerfile",
+    "target": "dev",
+    "args": {
+      "USERNAME": "dev"
+    }
+  },
+  "mounts": [
+    {
+      "source": "icc_dumps",
+      "target": "/icc_dumps",
+      "type": "volume"
+    }
+  ],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/ws,type=bind,consistency=cached",
+  "workspaceFolder": "/ws",
+  "remoteUser": "dev",
   "customizations": {
     "vscode": {
       "extensions": [
-        "ms-python.python",
-        "charliermarsh.ruff",
-        "tamasfe.even-better-toml",
         "rust-lang.rust-analyzer",
-        "redhat.vscode-yaml",
+        "tamasfe.even-better-toml",
         "fill-labs.dependi",
-        "samuelcolvin.jinjahtml",
-        "esbenp.prettier-vscode"
-      ],
-      "settings": {
-        "python.defaultInterpreterPath": "/home/foxconnect/repo/.venv/bin/python",
-        "python.terminal.activateEnvironment": true,
-        "ruff.nativeServer": true,
-        "rust-analyzer.linkedProjects": [
-          "/home/foxconnect/repo/packages/pyfastmurmur3/Cargo.toml"
-        ],
-        "[python]": {
-          "editor.defaultFormatter": "charliermarsh.ruff"
-        }
-      }
+        "davidanson.vscode-markdownlint",
+        "nefrob.vscode-just-syntax"
+      ]
     }
   }
 }

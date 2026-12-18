@@ -1,0 +1,58 @@
+[package]
+name = "fc-app"
+version.workspace = true
+edition.workspace = true
+
+[lints]
+workspace = true
+
+[[bin]]
+name = "app"
+path = "src/app/main.rs"
+
+[[bin]]
+name = "worker"
+path = "src/worker/main.rs"
+
+[[bin]]
+name = "offline"
+path = "src/offline/main.rs"
+
+[dependencies]
+fc-core.workspace = true
+serde_json.workspace = true
+
+console_error_panic_hook = "0.1"
+gloo-net = "0.6"
+gloo-timers = "0.3"
+js-sys = "0.3"
+leptos = { version = "0.8", features = ["csr"] }
+leptos_meta = "0.8"
+leptos_router = "0.8"
+rexie = "0.6"
+singlestage = { version = "0.4.1", features = ["csr"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+web-sys = { version = "0.3", features = [
+    "AbortSignal",
+    "Cache",
+    "CacheQueryOptions",
+    "CacheStorage",
+    "Clients",
+    "DedicatedWorkerGlobalScope",
+    "DomRect",
+    "ExtendableEvent",
+    "FetchEvent",
+    "MessageEvent",
+    "Navigator",
+    "Request",
+    "RequestCache",
+    "ServiceWorkerContainer",
+    "ServiceWorkerGlobalScope",
+    "Storage",
+    "Url",
+    "UrlSearchParams",
+    "Worker",
+    "WorkerOptions",
+    "WorkerType",
+] }

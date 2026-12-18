@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>FoxConnect</title>
+    <link rel="icon" href="/favicon.png">
+    <link data-trunk rel="copy-file" href="favicon.png">
+    <link data-trunk rel="tailwind-css" href="layout.css">
+    <link data-trunk rel="rust" data-bin="app">
+    <!-- Trunk generates worker_loader.js for the dedicated module worker. -->
+    <link data-trunk rel="rust" data-bin="worker" data-type="worker" data-bindgen-target="web" data-loader-shim>
+    <!-- The post-build hook bundles the classic service worker for offline startup. -->
+    <link data-trunk rel="rust" data-bin="offline" data-type="worker" data-bindgen-target="no-modules">
+</head>
+<body>
+    <noscript>Enable JavaScript for this app to function.</noscript>
+</body>
+</html>

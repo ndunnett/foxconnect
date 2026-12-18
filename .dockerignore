@@ -1,11 +1,6 @@
 /.devcontainer
 /.git
-/.venv
 /Dockerfile
 /docker-compose.yaml
-**/*.egg-info
-**/build
-**/target
-**/__pycache__
-**/.yarn
-**/node_modules
+/target
+/**/__pycache__

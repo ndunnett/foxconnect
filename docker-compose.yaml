@@ -1,18 +1,13 @@
 services:
   app:
     build:
-      args:
-        - APP_PORT=5000
       context: .
-      target: production
-    user: foxconnect
+      target: final
     restart: on-failure:3
-    init: true
     volumes:
-      - icc_dumps:/home/foxconnect/icc_dumps:ro
+      - ${ICC_DUMPS_DIR:-./examples/icc_dumps}:/icc_dumps:ro
     ports:
-      - 5000:5000
-
-volumes:
-  icc_dumps:
-    external: true
+      - "5001:5000"
+    cap_drop: [ALL]
+    security_opt:
+      - no-new-privileges:true

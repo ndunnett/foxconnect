@@ -1,0 +1,13 @@
+[build]
+locked = true
+cargo_profile = "web"
+public_url = "/ui/v2/"
+filehash = false
+
+[tools]
+tailwindcss = "4.1.17"
+
+[[hooks]]
+stage = "post_build"
+command = "cargo"
+command_arguments = ["run", "--locked", "--quiet", "-p", "fc-app-bundle"]

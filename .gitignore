@@ -1,7 +1,3 @@
-/packages/*/src/**/*.egg-info
-/packages/*/src/**/build
-/packages/*/src/**/__pycache__
-/packages/*/tests/**/__pycache__
-/.ruff_cache
-/.venv
+/target
 /.env
+__pycache__

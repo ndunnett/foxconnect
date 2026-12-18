@@ -1,0 +1,4 @@
+/* Singlestage provides the component styles and base reset. */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities) source("./src");
